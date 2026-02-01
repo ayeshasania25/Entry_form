@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Form</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Entry Form</h2>
+
+    <form action="/submit" method="post">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="skills" placeholder="Your Skills" required></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if name %}
+    <div class="result">
+        <h3>Submitted Details</h3>
+        <p><b>Name:</b> {{ name }}</p>
+        <p><b>Email:</b> {{ email }}</p>
+        <p><b>Skills:</b> {{ skills }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
